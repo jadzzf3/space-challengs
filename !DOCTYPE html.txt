@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>🚀 Space Challenges</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: radial-gradient(circle at top, #0b1630, #000);
+  color: white;
+  overflow: hidden;
+  text-align: center;
+  height: 100vh;
+  position: relative;
+}
+
+h1 { margin-top: 20px; color: #6EE7B7; font-size: 2.5em; }
+p { margin-bottom: 20px; }
+
+/* Stars */
+#stars { position: absolute; width: 100%; height: 100%; top: 0; left: 0; z-index: -2; }
+.star {
+  position: absolute;
+  background: radial-gradient(white, rgba(255,255,255,0));
+  border-radius: 50%;
+  opacity: 0.8;
+  animation: twinkle 3s infinite;
+}
+@keyframes twinkle {0%,100%{opacity:0.8}50%{opacity:0.2}}
+
+/* Shooting stars */
+.shooting-star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: white;
+  opacity: 0.8;
+  animation: shoot 2s linear forwards;
+}
+@keyframes shoot {
+  0% { transform: translateY(0) translateX(0); opacity: 0.8; }
+  100% { transform: translateY(100vh) translateX(100vw); opacity: 0; }
+}
+
+/* Space container */
+#space {
+  position: relative;
+  width: 100vw;
+  height: 60vh;
+  margin: 0 auto;
+}
+
+/* Sun */
+#sun {
+  width: 100px; height: 100px;
+  background: radial-gradient(circle, #FFD700, #FFA500);
+  border-radius: 50%;
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 40px 20px rgba(255, 200, 0, 0.6);
+}
+
+/* Orbits */
+.orbit { position: absolute; top: 50%; left: 50%; transform-origin: center center; border: none; }
+.planet { border-radius: 50%; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+
+#earthOrbit { width:160px; height:160px; animation: spin 10s linear infinite; }
+#earth { width:40px; height:40px; background: radial-gradient(circle,#3B82F6,#1E3A8A); transform: translateX(80px); }
+
+#moonOrbit { width:80px; height:80px; animation: spin 5s linear infinite reverse; }
+#moon { width:20px; height:20px; background: radial-gradient(circle,#E5E7EB,#9CA3AF); transform: translateX(40px); }
+
+#planetOrbit { width:220px; height:220px; animation: spin 15s linear infinite; }
+#planet { width:30px; height:30px; background: radial-gradient(circle,#FBBF24,#B45309); transform: translateX(110px); }
+
+#plantOrbit { width:260px; height:260px; animation: spin 18s linear infinite reverse; }
+#plant { width:25px; height:45px; background:#6EE7B7; border-radius:10px; transform: translateX(130px); }
+
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+/* Form */
+#formContainer {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 5;
+}
+form {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 25px; border-radius: 12px; width: 350px;
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+  position: relative;
+}
+input, textarea { width:100%; margin:10px 0; padding:12px; border:none; border-radius:8px; font-size:1em; }
+button { padding:12px 25px; border:none; border-radius:8px; background:#6EE7B7; color:black; font-weight:bold; cursor:pointer; font-size:1em; transition:0.3s; }
+button:hover { background:#34D399; transform:translateY(-3px); }
+
+#msg { margin-top:15px; font-weight:bold; font-size:1.1em; color:#6EE7B7; }
+
+/* Rocket */
+#rocket {
+  width:60px; height:150px; position:absolute; top:-200px; left:50%;
+  transform:translateX(-50%); z-index:10; transition: top 2s ease-in, left 2s ease-in;
+}
+#rocket .nose { width:0;height:0;border-left:15px solid transparent;border-right:15px solid transparent;border-bottom:30px solid #ccc; position:absolute; top:0; left:15px; border-radius:3px; }
+#rocket .body { width:30px;height:90px;background:linear-gradient(to bottom,#e0e0e0,#999); position:absolute; top:30px; left:15px; border-radius:5px; box-shadow:inset 0 0 5px rgba(0,0,0,0.5);}
+#rocket .window { width:10px;height:10px;background:#0f172a;border-radius:50%;position:absolute;top:15px;left:10px;box-shadow:inset 0 0 3px rgba(255,255,255,0.6);}
+#rocket .fin { width:10px;height:20px;background:#d1d5db;position:absolute;bottom:0;border-radius:2px; }
+#rocket .left-fin { left:-10px; transform:rotate(-30deg); }
+#rocket .right-fin { right:-10px; transform:rotate(30deg); }
+#rocket .flame { width:15px;height:25px;background:radial-gradient(circle,#ff8800,#ff0000); position:absolute; bottom:-25px; left:50%; transform:translateX(-50%); border-radius:50%; animation: flame 0.5s infinite alternate;}
+@keyframes flame{0%{height:15px;opacity:0.6}100%{height:25px;opacity:1}}
+</style>
+</head>
+<body>
+
+<h1>🚀 Space Challenges</h1>
+<p>Share your space challenge!</p>
+
+<div id="stars"></div>
+
+<div id="space">
+  <div id="sun"></div>
+  <div id="earthOrbit" class="orbit"><div id="earth" class="planet"></div></div>
+  <div id="moonOrbit" class="orbit"><div id="moon" class="planet"></div></div>
+  <div id="planetOrbit" class="orbit"><div id="planet" class="planet"></div></div>
+  <div id="plantOrbit" class="orbit"><div id="plant" class="planet"></div></div>
+</div>
+
+<div id="formContainer">
+  <form id="challengeForm">
+    <input type="email" name="email" placeholder="Enter your email" required>
+    <textarea name="challenge" placeholder="Enter your space challenge" required></textarea>
+    <button type="submit">Send</button>
+  </form>
+  <p id="msg"></p>
+</div>
+
+<div id="rocket">
+  <div class="nose"></div>
+  <div class="body"><div class="window"></div></div>
+  <div class="fin left-fin"></div>
+  <div class="fin right-fin"></div>
+  <div class="flame"></div>
+</div>
+
+<script>
+// Stars
+const starsContainer = document.getElementById('stars');
+for(let i=0;i<150;i++){
+  const star = document.createElement('div');
+  star.classList.add('star');
+  const size = Math.random()*3+1;
+  star.style.width = size+'px';
+  star.style.height = size+'px';
+  star.style.top = Math.random()*100+'%';
+  star.style.left = Math.random()*100+'%';
+  star.style.animationDuration = (Math.random()*3+2)+'s';
+  starsContainer.appendChild(star);
+}
+
+// Shooting stars
+function createShootingStar(){
+  const star=document.createElement('div');
+  star.classList.add('shooting-star');
+  star.style.top=Math.random()*50+'vh';
+  star.style.left=Math.random()*50+'vw';
+  star.style.animationDuration=(Math.random()*2+1)+'s';
+  starsContainer.appendChild(star);
+  star.addEventListener('animationend',()=>{star.remove();});
+}
+setInterval(createShootingStar, 500);
+
+// Rocket animation
+const form=document.getElementById("challengeForm");
+const rocket=document.getElementById("rocket");
+const msg=document.getElementById("msg");
+
+form.addEventListener("submit",function(e){
+  e.preventDefault();
+  const email=form.email.value;
+  const challenge=form.challenge.value;
+  console.log("Email:",email,"Challenge:",challenge);
+  msg.textContent="🚀 Sending challenge!";
+
+  const formRect=form.getBoundingClientRect();
+  const targetTop=formRect.top-130;
+  const targetLeft=formRect.left+formRect.width/2-30;
+
+  rocket.style.transition="top 2s ease-in,left 2s ease-in";
+  rocket.style.top=targetTop+"px";
+  rocket.style.left=targetLeft+"px";
+
+  setTimeout(()=>{
+    msg.textContent="✅ Challenge delivered!";
+    form.reset();
+    rocket.style.transition="top 0s,left 0s";
+    rocket.style.top="-200px";
+    rocket.style.left="50%";
+  },2500);
+});
+</script>
+</body>
+</html>
